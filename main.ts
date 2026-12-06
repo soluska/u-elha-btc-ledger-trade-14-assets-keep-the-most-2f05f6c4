@@ -137,7 +137,7 @@ function decide(line: string): object {
   const old = h[h.length - 1 - WINDOW]!;
   let sum = 0n;
   for (let i = h.length - WINDOW; i < h.length; i++) sum += h[i]!;
-  if (k * BigInt(WINDOW) > sum && k * 1000n >= old * 1005n) {
+  if (k * BigInt(WINDOW) > sum && k * 1000n >= old * 1005n && k * BigInt(WINDOW) * 1000n <= sum * 1025n) {
     pending = { side: 'buy', asset, t: time, forced: false };
     return { action: 'buy', pct: BUY_PCT };
   }

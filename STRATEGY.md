@@ -11,8 +11,8 @@ a small, confirmed slice of it.
   the market allows, in a single asset (ETH, SOL or RAY, whichever signals first). Even a 10%
   fall in that asset costs about 2% of equity before the exit rules act.
 - **Entry needs an 8-hour uptrend.** With 32 steps of history for an asset, the bot buys when
-  the close is above its 32-step average and at least 0.5% above the close 32 steps earlier.
-  Both tests are exact integer comparisons on the pBTC prices. No entry is taken after step
+  the close is above its 32-step average, at least 0.5% above the close 32 steps earlier, and
+  no more than 2.5% above that average, so it does not chase a climax. Both tests are exact integer comparisons on the pBTC prices. No entry is taken after step
   200, at most two signal entries are taken in the whole window, and entries are at least 32
   steps apart after an exit, so the bot cannot churn through fees.
 - **Exit cuts the loss, trails the gain.** A position is sold in full when a close falls to
